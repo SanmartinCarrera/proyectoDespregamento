@@ -1,0 +1,328 @@
+/* =========================================================
+   Judo Club Coruña — hoja de estilos
+   Inspiración: judogi índigo, algodón blanco, tatami y obi
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+    --indigo: #1F2A5C;        /* judogi azul */
+    --indigo-claro: #34428A;
+    --algodon: #F6F7F9;       /* judogi blanco */
+    --tinta: #1C1F2A;         /* texto */
+    --gris: #5B6072;          /* texto secundario */
+    --linea: #DADDE5;
+    --obi-rojo: #B3202A;      /* acento */
+
+    /* Color "de cinturón" de cada disciplina */
+    --c-judo: #1F2A5C;
+    --c-jiu-jitsu: #B3202A;
+    --c-aikido: #2E2E2E;
+    --c-iaido: #4F7A4A;       /* verde tatami */
+    --c-taichi: #C49A1F;
+
+    --fuente-titulo: "Shippori Mincho", Georgia, serif;
+    --fuente-texto: "Zen Kaku Gothic New", system-ui, sans-serif;
+
+    --ancho: 68rem;
+    --radio: 6px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+body {
+    margin: 0;
+    font-family: var(--fuente-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--algodon);
+}
+
+h1, h2, h3 {
+    font-family: var(--fuente-titulo);
+    line-height: 1.15;
+    margin: 0 0 0.5em;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--indigo);
+}
+
+h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 1.5em;
+}
+
+a {
+    color: var(--indigo-claro);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--obi-rojo);
+}
+
+:focus-visible {
+    outline: 3px solid var(--obi-rojo);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------- Cabecera ---------- */
+#cabecera {
+    background: var(--indigo);
+    color: #fff;
+    padding: 3.5rem 1rem 0;
+    position: relative;
+}
+
+/* Franja inferior como un cinturón rojo */
+#cabecera::after {
+    content: "";
+    display: block;
+    height: 10px;
+    background: var(--obi-rojo);
+    margin: 2.5rem -1rem 0;
+}
+
+#cabecera h1,
+#cabecera p,
+#cabecera nav {
+    max-width: var(--ancho);
+    margin-inline: auto;
+}
+
+#cabecera h1 {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+}
+
+#cabecera p {
+    font-size: 1.1rem;
+    color: #C9CFE6;
+    margin-top: 0;
+}
+
+#cabecera nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem auto 0;
+    display: flex;
+    gap: 0.75rem;
+}
+
+#cabecera nav a {
+    display: inline-block;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radio);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+#cabecera nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+}
+
+/* ---------- Contenido principal ---------- */
+main {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+main section {
+    padding: 4rem 0 3rem;
+}
+
+main section + section {
+    border-top: 1px solid var(--linea);
+}
+
+/* ---------- Tabla de horarios ---------- */
+#tabla-horarios {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+}
+
+#tabla-horarios caption {
+    text-align: left;
+    color: var(--gris);
+    padding-bottom: 0.75rem;
+}
+
+#tabla-horarios th,
+#tabla-horarios td {
+    padding: 0.85rem 0.9rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--linea);
+}
+
+#tabla-horarios thead th {
+    background: var(--indigo);
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+#tabla-horarios tbody tr:last-child th,
+#tabla-horarios tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+#tabla-horarios td {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Cabecera de fila con franja de color del "cinturón" */
+#tabla-horarios tbody th {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    border-left: 8px solid var(--color-disciplina, var(--indigo));
+    color: var(--color-disciplina, var(--indigo));
+}
+
+#tabla-horarios tbody tr:hover {
+    background: #F0F2F8;
+}
+
+tr[data-disciplina="judo"]      { --color-disciplina: var(--c-judo); }
+tr[data-disciplina="jiu-jitsu"] { --color-disciplina: var(--c-jiu-jitsu); }
+tr[data-disciplina="aikido"]    { --color-disciplina: var(--c-aikido); }
+tr[data-disciplina="iaido"]     { --color-disciplina: var(--c-iaido); }
+tr[data-disciplina="taichi"]    { --color-disciplina: var(--c-taichi); }
+
+/* ---------- Contacto ---------- */
+#contacto address {
+    font-style: normal;
+    display: grid;
+    /* 3 columnas (Dirección / Teléfono / Email), cada una con h3 encima de p */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 0 2rem;
+    padding: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--linea);
+    border-left: 8px solid var(--obi-rojo);
+    border-radius: var(--radio);
+}
+
+/* Cada par h3 + p ocupa una celda de la rejilla */
+#contacto address h3 {
+    margin-top: 0;
+    color: var(--gris);
+    font-family: var(--fuente-texto);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+#contacto address p {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    overflow-wrap: anywhere; /* el email es largo */
+}
+
+#contacto > p {
+    max-width: 65ch;
+}
+
+#contacto > ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+#contacto > ul a {
+    display: inline-block;
+    padding: 0.55rem 1.2rem;
+    border-radius: var(--radio);
+    background: var(--indigo);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#contacto > ul a:hover {
+    background: var(--obi-rojo);
+    color: #fff;
+}
+
+/* ---------- Pie ---------- */
+footer {
+    background: var(--indigo);
+    color: #C9CFE6;
+    text-align: center;
+    padding: 1.5rem 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 720px) {
+    #cabecera {
+        padding-top: 2.5rem;
+    }
+
+    main section {
+        padding: 3rem 0 2rem;
+    }
+
+    /* La tabla se desplaza horizontalmente dentro de su caja */
+    #tabla-horarios {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #tabla-horarios th,
+    #tabla-horarios td {
+        min-width: 7.5rem;
+    }
+
+    #contacto address {
+        grid-auto-flow: row;
+        grid-template-rows: none;
+        grid-template-columns: 1fr;
+    }
+}
