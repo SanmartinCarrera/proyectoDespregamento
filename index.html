@@ -9,19 +9,43 @@
 </head>
 <body>
 
-    <!-- ===================== CABECERA ===================== -->
-    <header id="cabecera">
-        <h1>Judo Club Coruña</h1>
-        <p>Judo · Jiu-Jitsu · Karate · Aikido · Iaido · Tai Chi · Pilates</p>
-
-        <nav>
-            <ul>
-                <li><a href="#actividades">Actividades</a></li>
-                <li><a href="#horarios">Horarios</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </nav>
+    <!-- ===================== CABECERA (header.php) ===================== -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="#inicio" class="logo">
+                <img src="img/logo.png" alt="Judo Club Coruña" width="205" height="201">
+            </a>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#actividades" class="nav-link">Actividades</a></li>
+                    <li><a href="#horarios" class="nav-link">Horarios</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="nav-toggle" id="nav-toggle" type="button"
+                    aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+                <span class="nav-toggle-icon" aria-hidden="true"></span>
+            </button>
+        </div>
     </header>
+
+    <!-- ===================== PORTADA (hero de front-page.php) ===================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg">
+            <img src="img/portada.jpg" alt="">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Judo Club Coruña</h1>
+            <p class="hero-subtitle">El Camino de la Suavidad</p>
+            <p class="hero-text">Más de 50 años de experiencia en artes marciales en A Coruña. Únete a nuestra familia de deportistas.</p>
+            <div class="hero-buttons">
+                <a href="#horarios" class="btn btn-primary">Ver horarios</a>
+                <a href="#contacto" class="btn btn-secondary">Contacto</a>
+            </div>
+        </div>
+    </section>
 
     <main>
 
@@ -235,6 +259,8 @@
     <footer>
         <p>&copy; 2026 Judo Club Coruña</p>
     </footer>
+
+    <script src="js/main.js" defer></script>
 
 </body>
 </html>
