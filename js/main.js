@@ -119,14 +119,17 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     ];
 
-    const footerSocial = document.getElementById('footer-social');
-    if (footerSocial) {
+    // Se rellenan todos los contenedores con data-redes (pie y contacto).
+    // El valor del atributo es la clase extra de cada enlace, p. ej. "social-link".
+    document.querySelectorAll('[data-redes]').forEach(function (contenedor) {
+        const claseExtra = contenedor.dataset.redes;
+
         BOTONES.forEach(function (boton) {
             if (!boton.url) return;
 
             const a = document.createElement('a');
             a.href = boton.url;
-            a.className = 'social-' + boton.id;
+            a.className = ('social-' + boton.id + ' ' + claseExtra).trim();
             a.setAttribute('aria-label', boton.nombre);
             a.title = boton.nombre;
             if (!boton.mismaPestana) {
@@ -134,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 a.rel = 'noopener';
             }
             a.innerHTML = boton.icono;   // SVG fijo definido arriba, no datos externos
-            footerSocial.appendChild(a);
+            contenedor.appendChild(a);
         });
-    }
+    });
 });
