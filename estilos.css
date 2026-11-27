@@ -1,40 +1,37 @@
-/* =========================================================
-   Judo Club Coruña — hoja de estilos
-   Paleta: verde claro (tatami nuevo) con verde bosque de contraste
-   ========================================================= */
+/* ===================================
+   JUDO CLUB CORUÑA - ESTILOS
+   Basado en webJCC/css/style.css
+   =================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap");
 
-/* ---------- Tokens ---------- */
+/* === VARIABLES === */
 :root {
-    --verde: #A7D9A0;         /* principal: verde claro */
-    --verde-suave: #E6F3E3;   /* fondos de hover */
-    --verde-oscuro: #2D5A33;  /* títulos, enlaces, franjas */
-    --sobre-verde: #15301A;   /* texto encima del verde claro */
-    --fondo: #F5F8F4;         /* fondo de página, blanco verdoso */
-    --tinta: #1D2620;         /* texto */
-    --gris: #56635A;          /* texto secundario */
-    --linea: #D3DDD2;
-    --acento: #1F7A4D;        /* hover de enlaces */
-
-    /* Color "de cinturón" de cada disciplina */
-    --c-judo: #2D5A33;
-    --c-jiu-jitsu: #B3202A;
-    --c-aikido: #2E2E2E;
-    --c-iaido: #34428A;
-    --c-taichi: #B88A12;
-
-    --fuente-titulo: "Shippori Mincho", Georgia, serif;
-    --fuente-texto: "Zen Kaku Gothic New", system-ui, sans-serif;
-
-    --ancho: 68rem;
-    --radio: 6px;
+    --color-primary: #c8102e;
+    --color-primary-dark: #a00d24;
+    --color-secondary: #1a1a2e;
+    --color-dark: #0f0f1a;
+    --color-white: #ffffff;
+    --color-light: #f8f9fa;
+    --color-gray: #6c757d;
+    --color-gray-light: #e9ecef;
+    --color-judo: #c8102e;
+    --color-jiu-jitsu: #2563eb;
+    --color-aikido: #059669;
+    --color-iaido: #7c3aed;
+    --color-taichi: #d97706;
+    --color-pilates: #e11d48;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
 }
 
-/* ---------- Base ---------- */
-*,
-*::before,
-*::after {
+/* === RESET === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -42,289 +39,1487 @@ html {
     scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-}
-
 body {
-    margin: 0;
-    font-family: var(--fuente-texto);
-    font-size: 1.0625rem;
+    font-family: var(--font-body);
+    font-size: 16px;
     line-height: 1.6;
-    color: var(--tinta);
-    background: var(--algodon);
+    color: var(--color-secondary);
+    background-color: var(--color-white);
 }
 
-h1, h2, h3 {
-    font-family: var(--fuente-titulo);
-    line-height: 1.15;
-    margin: 0 0 0.5em;
-}
-
-h2 {
-    font-size: clamp(1.9rem, 4vw, 2.6rem);
-    font-weight: 800;
-    color: var(--verde-oscuro);
-}
-
-h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-top: 1.5em;
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 a {
-    color: var(--verde-oscuro);
-    text-underline-offset: 3px;
-}
-
-a:hover {
-    color: var(--obi-rojo);
-}
-
-:focus-visible {
-    outline: 3px solid var(--verde-oscuro);
-    outline-offset: 3px;
-    border-radius: 2px;
-}
-
-/* ---------- Cabecera ---------- */
-#cabecera {
-    background: var(--verde);
-    color: var(--sobre-verde);
-    padding: 3.5rem 1rem 0;
-    position: relative;
-}
-
-/* Franja inferior como un cinturón rojo */
-#cabecera::after {
-    content: "";
-    display: block;
-    height: 10px;
-    background: var(--verde-oscuro);
-    margin: 2.5rem -1rem 0;
-}
-
-#cabecera h1,
-#cabecera p,
-#cabecera nav {
-    max-width: var(--ancho);
-    margin-inline: auto;
-}
-
-#cabecera h1 {
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    margin-bottom: 0.3rem;
-}
-
-#cabecera p {
-    font-size: 1.1rem;
-    color: var(--verde-oscuro);
-    margin-top: 0;
-}
-
-#cabecera nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 2rem auto 0;
-    display: flex;
-    gap: 0.75rem;
-}
-
-#cabecera nav a {
-    display: inline-block;
-    color: var(--sobre-verde);
     text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1.1rem;
-    border: 1px solid rgba(21, 48, 26, 0.35);
-    border-radius: var(--radio);
-    transition: background-color 0.2s, border-color 0.2s;
+    color: inherit;
+    transition: var(--transition);
 }
 
-#cabecera nav a:hover {
-    background: rgba(255, 255, 255, 0.4);
-    border-color: var(--sobre-verde);
+ul {
+    list-style: none;
 }
 
-/* ---------- Contenido principal ---------- */
-main {
-    max-width: var(--ancho);
-    margin: 0 auto;
-    padding: 0 1rem;
+/* Foco visible al navegar con teclado (añadido) */
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
 }
 
-main section {
-    padding: 4rem 0 3rem;
-}
-
-main section + section {
-    border-top: 1px solid var(--linea);
-}
-
-/* ---------- Tabla de horarios ---------- */
-#tabla-horarios {
+/* === CONTAINER === */
+.container {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: #fff;
-    border: 1px solid var(--linea);
-    border-radius: var(--radio);
-    overflow: hidden;
-    font-variant-numeric: tabular-nums;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-#tabla-horarios caption {
-    text-align: left;
-    color: var(--gris);
-    padding-bottom: 0.75rem;
+/* === BUTTONS === */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-#tabla-horarios th,
-#tabla-horarios td {
-    padding: 0.85rem 0.9rem;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--linea);
+.btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 2px solid var(--color-primary);
 }
 
-#tabla-horarios thead th {
-    background: var(--verde);
-    color: var(--sobre-verde);
-    font-weight: 700;
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid var(--color-white);
+}
+
+.btn-secondary:hover {
+    background: var(--color-white);
+    color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+/* === HEADER === */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(15, 15, 26, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    transition: var(--transition);
+}
+
+.header.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 500;
     font-size: 0.95rem;
+    position: relative;
+    padding: 5px 0;
 }
 
-#tabla-horarios tbody tr:last-child th,
-#tabla-horarios tbody tr:last-child td {
-    border-bottom: 0;
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: var(--transition);
 }
 
-#tabla-horarios td {
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-primary);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* === HERO === */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate; /* mantiene los z-index negativos dentro del hero */
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(15, 15, 26, 0.85) 0%, rgba(200, 16, 46, 0.6) 100%);
+    z-index: -1;
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--color-white);
+    padding: 20px;
+    max-width: 800px;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.hero-text {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* === SECTION HEADER === */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+.section-text {
+    font-size: 1.1rem;
+    color: var(--color-gray);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* === ACTIVIDADES === */
+.actividades {
+    padding: 100px 0;
+    background: var(--color-light);
+}
+
+.actividades-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.actividad-card {
+    background: var(--color-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.actividad-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.actividad-img {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.actividad-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.actividad-card:hover .actividad-img img {
+    transform: scale(1.1);
+}
+
+.actividad-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.actividad-content {
+    padding: 25px;
+}
+
+.actividad-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+}
+
+.actividad-desc {
+    font-size: 0.95rem;
+    color: var(--color-gray);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.actividad-horario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.actividad-horario i {
+    font-size: 1rem;
+}
+
+/* === HORARIOS === */
+.horarios {
+    padding: 100px 0;
+    background: var(--color-white);
+}
+
+.horarios-table-wrapper {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.horarios-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-white);
+}
+
+.horarios-table th,
+.horarios-table td {
+    padding: 18px 15px;
+    text-align: center;
+    border: 1px solid var(--color-gray-light);
+}
+
+.horarios-table thead {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.horarios-table th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.horarios-table tbody tr {
+    transition: var(--transition);
+}
+
+.horarios-table tbody tr:hover {
+    background: var(--color-light);
+}
+
+.horarios-table td {
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.disciplina {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-align: center !important;
+    padding-left: 20px !important;
+    color: var(--color-disciplina, var(--color-secondary));
+}
+
+.disciplina i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.horarios-legend {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--color-disciplina, var(--color-gray));
+}
+
+/* Color de cada disciplina: vale para las clases del sitio antiguo
+   (.disciplina.judo, .legend-color.judo) y para data-disciplina del HTML actual */
+[data-disciplina="judo"],      .judo      { --color-disciplina: var(--color-judo); }
+[data-disciplina="jiu-jitsu"], .jiu-jitsu { --color-disciplina: var(--color-jiu-jitsu); }
+[data-disciplina="aikido"],    .aikido    { --color-disciplina: var(--color-aikido); }
+[data-disciplina="iaido"],     .iaido     { --color-disciplina: var(--color-iaido); }
+[data-disciplina="taichi"],    .taichi    { --color-disciplina: var(--color-taichi); }
+[data-disciplina="pilates"],   .pilates   { --color-disciplina: var(--color-pilates); }
+
+/* === SOBRE NOSOTROS === */
+.sobre-nosotros {
+    padding: 100px 0;
+    background: var(--color-light);
+}
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.sobre-img {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.sobre-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sobre-content .section-tag,
+.sobre-content .section-title {
+    text-align: left;
+}
+
+.sobre-text {
+    font-size: 1.05rem;
+    color: var(--color-gray);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.sobre-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.feature-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-text strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-secondary);
+}
+
+.feature-text span {
+    font-size: 0.85rem;
+    color: var(--color-gray);
+}
+
+/* === CONTACTO === */
+.contacto {
+    padding: 100px 0;
+    background: var(--color-white);
+}
+
+.contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.contacto-info {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contacto-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contacto-icon {
+    width: 55px;
+    height: 55px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.contacto-text h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 5px;
+}
+
+.contacto-text p {
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.contacto-text a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.contacto-text a:hover {
+    text-decoration: underline;
+}
+
+.contacto-social {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.social-link {
+    width: 45px;
+    height: 45px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    background: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.contacto-map {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.contacto-map iframe {
+    display: block;
+}
+
+/* === FOOTER === */
+.footer {
+    background: var(--color-dark);
+    color: var(--color-white);
+    padding: 60px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    color: rgba(255, 255, 255, 0.7);
     font-size: 0.95rem;
     line-height: 1.7;
 }
 
-/* Cabecera de fila con franja de color del "cinturón" */
-#tabla-horarios tbody th {
-    font-family: var(--fuente-titulo);
+.footer-title {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
     font-weight: 600;
-    font-size: 1.05rem;
-    white-space: nowrap;
-    border-left: 8px solid var(--color-disciplina, var(--verde-oscuro));
-    color: var(--color-disciplina, var(--verde-oscuro));
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--color-primary);
+    padding-left: 5px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    background: var(--color-primary);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    padding: 20px 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+/* === CARRUSEL === */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    min-height: 400px;
+    margin-top: 70px;
+    overflow: hidden;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: var(--color-white);
+    text-align: center;
+}
+
+.carousel-caption h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.carousel-caption p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--color-primary);
+}
+
+.carousel-prev {
+    left: 20px;
+}
+
+.carousel-next {
+    right: 20px;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.carousel-dot.active {
+    background: var(--color-primary);
+    transform: scale(1.2);
+}
+
+/* === ACTUALIDAD / NOTICIAS === */
+.actualidad {
+    padding: 100px 0;
+    background: var(--color-white);
+}
+
+.actualidad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.noticia-card {
+    background: var(--color-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.noticia-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.noticia-img {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.noticia-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.noticia-card:hover .noticia-img img {
+    transform: scale(1.05);
+}
+
+.noticia-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-white);
+}
+
+.noticia-badge.noticia { background: var(--color-primary); }
+.noticia-badge.competicion { background: #2563eb; }
+.noticia-badge.evento { background: #059669; }
+.noticia-badge.galeria { background: #7c3aed; }
+
+.noticia-content {
+    padding: 20px;
+}
+
+.noticia-meta {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--color-gray);
+}
+
+.noticia-meta i {
+    margin-right: 5px;
+}
+
+.noticia-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.noticia-excerpt {
+    font-size: 0.95rem;
+    color: var(--color-gray);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.noticia-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.noticia-link:hover {
+    gap: 12px;
+}
+
+.actualidad-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* === PANEL ADMIN === */
+.btn-admin-toggle {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 998;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-admin-toggle:hover {
+    background: var(--color-primary);
+    transform: rotate(90deg);
+}
+
+.admin-panel {
+    background: var(--color-light);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    border: 2px solid var(--color-gray-light);
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--color-gray-light);
+}
+
+.admin-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--color-secondary);
+}
+
+.admin-header h3 i {
+    color: var(--color-primary);
+    margin-right: 10px;
+}
+
+.btn-close-admin {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--color-gray);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-close-admin:hover {
+    color: var(--color-primary);
+}
+
+.news-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 12px 15px;
+    border: 1px solid var(--color-gray-light);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+}
+
+/* === ICONOS === */
+.icon-judogi {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);   /* el original usaba --primary-light, que no existía */
+    stroke-width: 1.8;
+    margin-right: 8px;
+    vertical-align: middle;        /* el original tenía "margin-top: px" (inválido) */
+}
+
+/* ==========================================================
+   ADAPTACIÓN AL HTML ACTUAL (index.html)
+   Mismo aspecto que el sitio antiguo, aplicado a los ids y
+   etiquetas que ya tiene la página.
+   ========================================================== */
+
+/* --- Cabecera: como el hero del sitio antiguo --- */
+#cabecera {
+    background: linear-gradient(135deg, rgba(15, 15, 26, 0.97) 0%, rgba(200, 16, 46, 0.85) 100%),
+                var(--color-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: 80px 20px 60px;
+}
+
+#cabecera h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+#cabecera > p {
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+#cabecera nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Los enlaces del menú se comportan como .nav-link */
+#cabecera nav a {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding: 5px 0;
+}
+
+#cabecera nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-white);
+    transition: var(--transition);
+}
+
+#cabecera nav a:hover::after {
+    width: 100%;
+}
+
+/* --- Secciones: como .horarios / .contacto --- */
+main section {
+    padding: 100px 20px;
+}
+
+main section > * {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#horarios {
+    background: var(--color-white);
+}
+
+#contacto {
+    background: var(--color-light);
+}
+
+/* h2 de cada sección: como .section-title */
+main section > h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* --- Tabla de horarios: como .horarios-table --- */
+#tabla-horarios {
+    width: 100%;
+    border-collapse: separate;     /* separate para que funcione el border-radius */
+    border-spacing: 0;
+    background: var(--color-white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+#tabla-horarios caption {
+    caption-side: bottom;
+    padding-top: 15px;
+    font-size: 0.9rem;
+    color: var(--color-gray);
+}
+
+#tabla-horarios th,
+#tabla-horarios td {
+    padding: 18px 15px;
+    text-align: center;
+    border-right: 1px solid var(--color-gray-light);
+    border-bottom: 1px solid var(--color-gray-light);
+}
+
+#tabla-horarios tr > :last-child {
+    border-right: 0;
+}
+
+#tabla-horarios tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+#tabla-horarios thead {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+
+#tabla-horarios thead th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-right-color: rgba(255, 255, 255, 0.1);
+    border-bottom: 0;
+}
+
+#tabla-horarios tbody tr {
+    transition: var(--transition);
 }
 
 #tabla-horarios tbody tr:hover {
-    background: var(--verde-suave);
+    background: var(--color-light);
 }
 
-tr[data-disciplina="judo"]      { --color-disciplina: var(--c-judo); }
-tr[data-disciplina="jiu-jitsu"] { --color-disciplina: var(--c-jiu-jitsu); }
-tr[data-disciplina="aikido"]    { --color-disciplina: var(--c-aikido); }
-tr[data-disciplina="iaido"]     { --color-disciplina: var(--c-iaido); }
-tr[data-disciplina="taichi"]    { --color-disciplina: var(--c-taichi); }
+#tabla-horarios td {
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
 
-/* ---------- Contacto ---------- */
+/* Nombre de la disciplina: como .disciplina, con su color */
+#tabla-horarios tbody th {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-disciplina, var(--color-secondary));
+    border-left: 4px solid var(--color-disciplina, var(--color-secondary));
+}
+
+/* --- Contacto: como .contacto-text --- */
 #contacto address {
     font-style: normal;
     display: grid;
-    /* 3 columnas (Dirección / Teléfono / Email), cada una con h3 encima de p */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto auto;
-    grid-auto-flow: column;
-    gap: 0 2rem;
-    padding: 1.5rem;
-    background: #fff;
-    border: 1px solid var(--linea);
-    border-left: 8px solid var(--verde);
-    border-radius: var(--radio);
+    grid-auto-flow: column;        /* cada h3 queda encima de su p */
+    gap: 5px 30px;
+    background: var(--color-white);
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    padding: 30px;
+    margin-bottom: 40px;
 }
 
-/* Cada par h3 + p ocupa una celda de la rejilla */
-#contacto address h3 {
-    margin-top: 0;
-    color: var(--gris);
-    font-family: var(--fuente-texto);
-    font-size: 0.95rem;
-    font-weight: 500;
+#contacto h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+    margin-bottom: 5px;
 }
 
 #contacto address p {
-    margin: 0 0 1.25rem;
-    font-size: 1.1rem;
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;       /* el email es largo */
+}
+
+#contacto a {
+    color: var(--color-primary);
     font-weight: 500;
-    overflow-wrap: anywhere; /* el email es largo */
+}
+
+#contacto a:hover {
+    text-decoration: underline;
 }
 
 #contacto > p {
-    max-width: 65ch;
+    color: var(--color-gray);
+    font-size: 0.95rem;
+    margin-bottom: 30px;
 }
 
+/* Redes sociales: como .btn.btn-primary */
 #contacto > ul {
-    list-style: none;
-    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 15px;
 }
 
 #contacto > ul a {
     display: inline-block;
-    padding: 0.55rem 1.2rem;
-    border-radius: var(--radio);
-    background: var(--verde);
-    color: var(--sobre-verde);
-    text-decoration: none;
-    font-weight: 500;
+    padding: 12px 28px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: 2px solid var(--color-primary);
+    border-radius: 50px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 #contacto > ul a:hover {
-    background: var(--verde-oscuro);
-    color: #fff;
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
 }
 
-/* ---------- Pie ---------- */
-footer {
-    background: var(--verde-oscuro);
-    color: var(--verde-suave);
+/* --- Pie: como .footer + .footer-bottom --- */
+body > footer {
+    background: var(--color-dark);
+    color: rgba(255, 255, 255, 0.5);
     text-align: center;
-    padding: 1.5rem 1rem;
-    margin-top: 2rem;
     font-size: 0.9rem;
+    padding: 20px;
 }
 
-footer p {
-    margin: 0;
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .actividades-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .actualidad-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-/* ---------- Móvil ---------- */
-@media (max-width: 720px) {
-    #cabecera {
-        padding-top: 2.5rem;
+@media (max-width: 768px) {
+    .nav {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--color-dark);
+        padding: 20px;
+        transform: translateY(-150%);
+        transition: var(--transition);
+    }
+
+    .nav.active {
+        transform: translateY(0);
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 10px 0;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    .hero-title,
+    #cabecera h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle,
+    #cabecera > p {
+        font-size: 1.2rem;
+    }
+
+    .section-title,
+    main section > h2 {
+        font-size: 2rem;
     }
 
     main section {
-        padding: 3rem 0 2rem;
+        padding: 70px 20px;
     }
 
-    /* La tabla se desplaza horizontalmente dentro de su caja */
-    #tabla-horarios {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+    .actividades-grid {
+        grid-template-columns: 1fr;
     }
 
-    #tabla-horarios th,
-    #tabla-horarios td {
-        min-width: 7.5rem;
+    .sobre-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacto-grid {
+        grid-template-columns: 1fr;
     }
 
     #contacto address {
         grid-auto-flow: row;
         grid-template-rows: none;
         grid-template-columns: 1fr;
+    }
+
+    #contacto address p {
+        margin-bottom: 15px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .horarios-table th,
+    .horarios-table td,
+    #tabla-horarios th,
+    #tabla-horarios td {
+        padding: 12px 8px;
+        font-size: 0.8rem;
+    }
+
+    .disciplina {
+        font-size: 0.85rem;
+    }
+
+    /* La tabla actual no tiene wrapper: se desplaza ella misma */
+    #tabla-horarios {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .sobre-features {
+        grid-template-columns: 1fr;
+    }
+
+    .actualidad-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .carousel {
+        height: 50vh;
+        min-height: 300px;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .carousel-caption h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title,
+    #cabecera h1 {
+        font-size: 2rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 250px;
+        text-align: center;
+    }
+
+    .horarios-legend {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #cabecera nav ul {
+        gap: 20px;
+    }
+}
+
+/* Sin animaciones si el sistema lo pide (añadido) */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
