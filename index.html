@@ -256,8 +256,24 @@
 
     </main>
 
-    <footer>
-        <p>&copy; 2026 Judo Club Coruña</p>
+    <!-- ===================== PIE (footer.php) ===================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="img/logo.png" alt="Judo Club Coruña" class="footer-logo" width="205" height="201">
+                    <p class="footer-desc">El Gimnasio para toda la familia en A Coruña. Ven a disfrutar de las artes marciales o a ponerte en forma.</p>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Síguenos</h3>
+                    <!-- js/main.js crea aquí un enlace por cada red con URL (como jcc_get_option) -->
+                    <div class="footer-social" id="footer-social"></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="footer-year">2026</span> Judo Club Coruña. Todos los derechos reservados.</p>
+            </div>
+        </div>
     </footer>
 
     <script src="js/main.js" defer></script>

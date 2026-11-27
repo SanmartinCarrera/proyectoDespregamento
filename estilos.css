@@ -718,6 +718,7 @@ ul {
 
 .footer-logo {
     height: 60px;
+    width: auto;   /* respeta la proporción aunque el <img> tenga width/height */
     margin-bottom: 20px;
 }
 
@@ -1315,14 +1316,6 @@ main section > h2 {
     box-shadow: 0 4px 15px rgba(200, 16, 46, 0.4);
 }
 
-/* --- Pie: como .footer + .footer-bottom --- */
-body > footer {
-    background: var(--color-dark);
-    color: rgba(255, 255, 255, 0.5);
-    text-align: center;
-    font-size: 0.9rem;
-    padding: 20px;
-}
 
 /* === RESPONSIVE === */
 @media (max-width: 1024px) {
