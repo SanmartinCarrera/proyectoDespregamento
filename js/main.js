@@ -81,35 +81,59 @@ document.addEventListener('DOMContentLoaded', function () {
         year.textContent = new Date().getFullYear();
     }
 
-    // === PIE: REDES SOCIALES (antes jcc_get_option() en PHP) ===
-    // Igual que en WordPress: una red sin URL no se muestra.
-    const REDES = {
-        instagram: 'https://www.instagram.com/judoclubcoruna/',
-        facebook: 'https://www.facebook.com/Judo-Club-Coru%C3%B1a-114301045261292/',
-        twitter: ''   // sin cuenta configurada → no aparece
-    };
+    // === PIE: REDES Y CONTACTO (antes jcc_get_option() en PHP) ===
+    // Igual que en WordPress: un botón con la url vacía no se muestra.
+    const TELEFONO = '34981290739';   // con prefijo de país, sin + ni espacios
 
-    // Iconos en SVG (sustituyen a Font Awesome: fa-instagram, fa-facebook-f, fa-twitter)
-    const ICONOS = {
-        instagram: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
-        facebook: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>',
-        twitter: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>'
-    };
-
-    const NOMBRES = { instagram: 'Instagram', facebook: 'Facebook', twitter: 'Twitter / X' };
+    const BOTONES = [
+        {
+            id: 'instagram',
+            nombre: 'Instagram',
+            url: 'https://www.instagram.com/judoclubcoruna/',
+            icono: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+        },
+        {
+            id: 'facebook',
+            nombre: 'Facebook',
+            url: 'https://www.facebook.com/Judo-Club-Coru%C3%B1a-114301045261292/',
+            icono: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>'
+        },
+        {
+            id: 'twitter',
+            nombre: 'Twitter / X',
+            url: 'https://x.com/',   // PENDIENTE: poner la cuenta del club, p. ej. https://x.com/judoclubcoruna
+            icono: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>'
+        },
+        {
+            id: 'whatsapp',
+            nombre: 'Escribir por WhatsApp',
+            url: 'https://wa.me/' + TELEFONO,
+            icono: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>'
+        },
+        {
+            id: 'llamar',
+            nombre: 'Llamar al 981 29 07 39',
+            url: 'tel:+' + TELEFONO,
+            mismaPestana: true,   // tel: abre la app de llamadas, no una web
+            icono: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>'
+        }
+    ];
 
     const footerSocial = document.getElementById('footer-social');
     if (footerSocial) {
-        Object.keys(REDES).forEach(function (red) {
-            const url = REDES[red];
-            if (!url) return;
+        BOTONES.forEach(function (boton) {
+            if (!boton.url) return;
 
             const a = document.createElement('a');
-            a.href = url;
-            a.target = '_blank';
-            a.rel = 'noopener';
-            a.setAttribute('aria-label', NOMBRES[red]);
-            a.innerHTML = ICONOS[red];
+            a.href = boton.url;
+            a.className = 'social-' + boton.id;
+            a.setAttribute('aria-label', boton.nombre);
+            a.title = boton.nombre;
+            if (!boton.mismaPestana) {
+                a.target = '_blank';
+                a.rel = 'noopener';
+            }
+            a.innerHTML = boton.icono;   // SVG fijo definido arriba, no datos externos
             footerSocial.appendChild(a);
         });
     }

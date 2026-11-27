@@ -143,8 +143,18 @@ ul {
 }
 
 .logo img {
+    width: 50px;
     height: 50px;
-    width: auto;
+}
+
+/* Logo circular (cabecera y pie): cuadrado + recorte en círculo */
+.logo img,
+.footer-logo {
+    aspect-ratio: 1;
+    object-fit: cover;        /* recorta los 4px de diferencia sin deformar */
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);   /* aro blanco */
 }
 
 .nav-menu {
@@ -717,8 +727,8 @@ ul {
 }
 
 .footer-logo {
+    width: 60px;
     height: 60px;
-    width: auto;   /* respeta la proporción aunque el <img> tenga width/height */
     margin-bottom: 20px;
 }
 
