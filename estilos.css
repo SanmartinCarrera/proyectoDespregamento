@@ -1,49 +1,29 @@
 /* =========================================================
    Judo Club Coruña — hoja de estilos
-   Temas de color: se elige con <html data-tema="azul"> o "verde"
+   Paleta: verde claro (tatami nuevo) con verde bosque de contraste
    ========================================================= */
 
 @import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap");
 
-/* ---------- Tema azul (por defecto) ---------- */
-:root,
-[data-tema="azul"] {
-    --principal: #9CC9EE;         /* azul cielo claro */
-    --principal-suave: #E5F0FA;   /* fondos de hover */
-    --principal-oscuro: #1E4A78;  /* títulos, enlaces, franjas */
-    --sobre-principal: #0F2740;   /* texto encima del azul claro */
-    --fondo: #F5F7FA;             /* blanco ligeramente azulado */
-    --tinta: #1B2430;
-    --gris: #586373;
-    --linea: #D4DCE6;
-    --acento: #2A6FB0;            /* hover de enlaces */
+/* ---------- Tokens ---------- */
+:root {
+    --verde: #A7D9A0;         /* principal: verde claro */
+    --verde-suave: #E6F3E3;   /* fondos de hover */
+    --verde-oscuro: #2D5A33;  /* títulos, enlaces, franjas */
+    --sobre-verde: #15301A;   /* texto encima del verde claro */
+    --fondo: #F5F8F4;         /* fondo de página, blanco verdoso */
+    --tinta: #1D2620;         /* texto */
+    --gris: #56635A;          /* texto secundario */
+    --linea: #D3DDD2;
+    --acento: #1F7A4D;        /* hover de enlaces */
 
     /* Color "de cinturón" de cada disciplina */
-    --c-judo: #1E4A78;
+    --c-judo: #2D5A33;
     --c-jiu-jitsu: #B3202A;
     --c-aikido: #2E2E2E;
-    --c-iaido: #4F7A4A;
-    --c-taichi: #B88A12;
-}
-
-/* ---------- Tema verde ---------- */
-[data-tema="verde"] {
-    --principal: #A7D9A0;
-    --principal-suave: #E6F3E3;
-    --principal-oscuro: #2D5A33;
-    --sobre-principal: #15301A;
-    --fondo: #F5F8F4;
-    --tinta: #1D2620;
-    --gris: #56635A;
-    --linea: #D3DDD2;
-    --acento: #1F7A4D;
-
-    --c-judo: #2D5A33;
     --c-iaido: #34428A;
-}
+    --c-taichi: #B88A12;
 
-/* ---------- Tokens comunes ---------- */
-:root {
     --fuente-titulo: "Shippori Mincho", Georgia, serif;
     --fuente-texto: "Zen Kaku Gothic New", system-ui, sans-serif;
 
@@ -72,7 +52,7 @@ body {
     font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--tinta);
-    background: var(--fondo);
+    background: var(--algodon);
 }
 
 h1, h2, h3 {
@@ -84,7 +64,7 @@ h1, h2, h3 {
 h2 {
     font-size: clamp(1.9rem, 4vw, 2.6rem);
     font-weight: 800;
-    color: var(--principal-oscuro);
+    color: var(--verde-oscuro);
 }
 
 h3 {
@@ -94,33 +74,34 @@ h3 {
 }
 
 a {
-    color: var(--principal-oscuro);
+    color: var(--verde-oscuro);
     text-underline-offset: 3px;
 }
 
 a:hover {
-    color: var(--acento);
+    color: var(--obi-rojo);
 }
 
 :focus-visible {
-    outline: 3px solid var(--principal-oscuro);
+    outline: 3px solid var(--verde-oscuro);
     outline-offset: 3px;
     border-radius: 2px;
 }
 
 /* ---------- Cabecera ---------- */
 #cabecera {
-    background: var(--principal);
-    color: var(--sobre-principal);
+    background: var(--verde);
+    color: var(--sobre-verde);
     padding: 3.5rem 1rem 0;
+    position: relative;
 }
 
-/* Franja inferior como un cinturón */
+/* Franja inferior como un cinturón rojo */
 #cabecera::after {
     content: "";
     display: block;
     height: 10px;
-    background: var(--principal-oscuro);
+    background: var(--verde-oscuro);
     margin: 2.5rem -1rem 0;
 }
 
@@ -140,7 +121,7 @@ a:hover {
 
 #cabecera p {
     font-size: 1.1rem;
-    color: var(--principal-oscuro);
+    color: var(--verde-oscuro);
     margin-top: 0;
 }
 
@@ -154,18 +135,18 @@ a:hover {
 
 #cabecera nav a {
     display: inline-block;
-    color: var(--sobre-principal);
+    color: var(--sobre-verde);
     text-decoration: none;
     font-weight: 500;
     padding: 0.5rem 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--sobre-principal) 35%, transparent);
+    border: 1px solid rgba(21, 48, 26, 0.35);
     border-radius: var(--radio);
     transition: background-color 0.2s, border-color 0.2s;
 }
 
 #cabecera nav a:hover {
     background: rgba(255, 255, 255, 0.4);
-    border-color: var(--sobre-principal);
+    border-color: var(--sobre-verde);
 }
 
 /* ---------- Contenido principal ---------- */
@@ -210,8 +191,8 @@ main section + section {
 }
 
 #tabla-horarios thead th {
-    background: var(--principal);
-    color: var(--sobre-principal);
+    background: var(--verde);
+    color: var(--sobre-verde);
     font-weight: 700;
     font-size: 0.95rem;
 }
@@ -232,12 +213,12 @@ main section + section {
     font-weight: 600;
     font-size: 1.05rem;
     white-space: nowrap;
-    border-left: 8px solid var(--color-disciplina, var(--principal-oscuro));
-    color: var(--color-disciplina, var(--principal-oscuro));
+    border-left: 8px solid var(--color-disciplina, var(--verde-oscuro));
+    color: var(--color-disciplina, var(--verde-oscuro));
 }
 
 #tabla-horarios tbody tr:hover {
-    background: var(--principal-suave);
+    background: var(--verde-suave);
 }
 
 tr[data-disciplina="judo"]      { --color-disciplina: var(--c-judo); }
@@ -258,10 +239,11 @@ tr[data-disciplina="taichi"]    { --color-disciplina: var(--c-taichi); }
     padding: 1.5rem;
     background: #fff;
     border: 1px solid var(--linea);
-    border-left: 8px solid var(--principal);
+    border-left: 8px solid var(--verde);
     border-radius: var(--radio);
 }
 
+/* Cada par h3 + p ocupa una celda de la rejilla */
 #contacto address h3 {
     margin-top: 0;
     color: var(--gris);
@@ -293,21 +275,21 @@ tr[data-disciplina="taichi"]    { --color-disciplina: var(--c-taichi); }
     display: inline-block;
     padding: 0.55rem 1.2rem;
     border-radius: var(--radio);
-    background: var(--principal);
-    color: var(--sobre-principal);
+    background: var(--verde);
+    color: var(--sobre-verde);
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 500;
 }
 
 #contacto > ul a:hover {
-    background: var(--principal-oscuro);
+    background: var(--verde-oscuro);
     color: #fff;
 }
 
 /* ---------- Pie ---------- */
 footer {
-    background: var(--principal-oscuro);
-    color: var(--principal-suave);
+    background: var(--verde-oscuro);
+    color: var(--verde-suave);
     text-align: center;
     padding: 1.5rem 1rem;
     margin-top: 2rem;
